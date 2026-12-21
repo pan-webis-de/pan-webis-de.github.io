@@ -57,17 +57,23 @@ description: PAN at CLEF 2027 - Impostor Generation
             </ol>
 
             <h2 id="data">Data</h2>
-            The dataset is available via <a href="https://zenodo.org/">Zenodo</a>. <!-- TODO: Add link to the actual dataset -->
+            The dataset is available via <a href="https://zenodo.org/records/25330144">Zenodo</a>.
 
-            <!-- <p>The training dataset is provided as a set of newline-delimited JSON files. The file format is as follows:</p> -->
+            <p>The training dataset consists of two newline-delimited JSON files. <code>pairs.jsonl</code> holds the input of a run, one text pair per line:</p>
 
-            <!-- <pre class="prettyprint">
-                <code class="lang-json">{"id": "9a28d103-7b2e-43da-b511-2efb5f91975f", "text": "..."}
-                {"id": "4fcae8a8-f5e6-4ccd-9dae-10b609a47cfc", "text": "..."}
-                ...</code>
-            </pre> -->
+            <pre class="prettyprint"><code class="lang-json">{"id": "697c699d027566aabe158693", "text_ids": ["697c695a027566aabe152c1b", "697c695a027566aabe1541ac"], "pair": ["text 1", "text 2"]}
+            {"id": "...", "text_ids": ["...", "..."], "pair": ["...", "..."]}
+            ...</code></pre>
 
-            <!-- <p>The test dataset will have the exact same format.</p> -->
+            <p><code>truth.jsonl</code> holds the labels, without the texts; join it with <code>pairs.jsonl</code> by <code>id</code>:</p>
+
+            <pre class="prettyprint"><code class="lang-json">{"id": "697c699d027566aabe158693", "same": false, "groups": {"dataset": "blog", "topic": "Education", "year": "2004", "gender": "male", "age": "24"}, "authors": ["4026851", "3675756"], "sources": ["4026851.male.24.Education.Aquarius.xml", "3675756.male.24.Education.Taurus.xml"]}
+            {"id": "...", "same": true, "groups": {...}, "authors": ["...", "..."], "sources": ["...", "..."]}
+            ...</code></pre>
+
+            <p><code>same</code> is true if both texts are by the same author. <code>groups</code> holds the values both texts share; a field is missing if they differ or are unknown. <code>authors</code> are blogger ids, and <code>sources</code> the corpus file names.</p>
+
+            <p>The test dataset will have the exact same format.</p>
 
             <h2 id="submission">Submission</h2>
             <p>TBA.</p>
