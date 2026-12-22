@@ -8,14 +8,14 @@ description: PAN at CLEF 2027 - Authorship Verification Efficiency
 <ul class="uk-breadcrumb">
 <li><a href="../../index.html">PAN</a></li>
 <li><a href="../../shared-tasks.html">Shared Tasks</a></li>
-<li class="uk-disabled"><a href="#">Authorship Verification Efficiency 2027</a></li>
+<li class="uk-disabled"><a href="#">Authorship Verification Efficiency</a></li>
 </ul>
 </nav>
 
 <main class="uk-section uk-section-default">
     <div class="uk-container">
         <div class="uk-container uk-margin-small">
-            <h1 class="uk-margin-remove-top">Authorship Verification Efficiency 2027</h1>
+            <h1 class="uk-margin-remove-top">Authorship Verification Efficiency</h1>
             <ul class="uk-list">
                 <li><span data-uk-icon="chevron-down"></span><a class="uk-margin-small-right" href="#synopsis">Synopsis</a></li>
                 <li><span data-uk-icon="chevron-down"></span><a class="uk-margin-small-right" href="#task-overview">Task Overview</a></li>
@@ -33,32 +33,56 @@ description: PAN at CLEF 2027 - Authorship Verification Efficiency
 
             <h2 id="synopsis">Synopsis</h2>
             <ul class="uk-list uk-list-bullet">
-                <li>Task: TBA. </li>
-                <li>Registration: TBA. </li>
-                <li>Important dates: TBA.
+                <li>Task: Given two documents, decide whether they are written by the same author, with high prediction quality at low inference time and memory.</li>
+                <li>Registration: [<a href="https://clef-labs-registration.dipintra.it">CLEF Labs</a>], [<a href="https://www.tira.io/">TIRA</a>]</li>
+                <li>Important dates:
+                    <ul>
+                        <li><strong>April 30, 2027:</strong> software submission</li>
+                        <li><strong>May 21, 2027:</strong> participant notebook submission</li>
+                            <!-- [<a href="../../pan-notebook-paper-template/pan-notebook-paper-template.zip">template</a>]
+                            [<a href="https://easychair.org/conferences/?conf=clef2027">submission</a>&nbsp; – <em>select "Stylometry and Digital Text Forensics (PAN)"</em> ] -->
+                    </ul>
                 </li>
-                <li>Data: TBA. </li>
-                <li>Evaluation Measures: TBA. </li>
-                <li>Baselines: TBA.</li>
+                <li>Data: AVShift Story [<a href="https://arxiv.org/abs/2608.17979">paper</a>], CrossNews Article–Article [<a href="https://github.com/mamarcus64/CrossNews">GitHub</a>]; test data to be released.</li>
+                <li>Evaluation Measures: AVUE (F1 advantage over the best baseline relative to time and memory).</li>
+                <li>Baselines: style embeddings (<a href="https://huggingface.co/Blablablab/multilingual-style-representation">multilingual-style-representation</a>), character n-grams.</li>
 	        </ul>
             
             
             <h2 id="task-overview">Task Overview</h2>
-            <p>TBA.</p>
+            <p>Given two documents, decide whether they are written by the same author or not. The task aims at developing authorship verification (AV) systems that achieve high prediction quality on long texts while keeping inference time and memory low. We will assess the advantage in F1 that a submitted system achieves in relation to the time and memory it saves.</p>
 
 
             <h2 id="data">Data</h2>
-            <p>TBA.</p>
+            <p>Participants can use the following authorship verification datasets for development:</p>
+            <ul class="uk-list uk-list-bullet">
+                <li><strong>AVShift, Story genre</strong> (training and test split) [<a href="https://arxiv.org/abs/2608.17979">paper</a>]: German text pairs from the AVShift benchmark.</li>
+                <li><strong>CrossNews, Article–Article</strong> (training split, <code>verification_data/train/CrossNews_Article_Article.csv</code>) [<a href="https://github.com/mamarcus64/CrossNews">GitHub</a>]</li>
+            </ul>
+            <p>The test data for the shared task will be released later.</p>
 
             <h2 id="submission">Submission</h2>
-            <p>TBA.</p>
-            
+            <p>Systems are submitted as software through the <a href="https://www.tira.io/">TIRA</a> platform.</p>
+
 
             <h2 id="evaluation">Evaluation</h2>
-            <p>TBA.</p>
+            <p>The task evaluates both the quality and the efficiency of LLM-based AV methods using AVUE. AVUE measures a system's F1 advantage over the baseline in relation to the time and memory it needs:</p>
+
+            $$ \text{AVUE} = \frac{F}{\sqrt{M \cdot T}}, \qquad F = \max(0,\; f - f_\text{base}), \qquad T = \frac{t}{t_\text{base}}, \qquad M = \frac{m}{m_\text{base}} $$
+
+            <ul class="uk-list uk-list-bullet">
+                <li>\(f\), \(t\), \(m\): macro-F1, latency per text pair and peak GPU memory of the submitted system.</li>
+                <li>\(f_\text{base}\), \(t_\text{base}\), \(m_\text{base}\): the same for the best of the two provided baselines (see <a href="#baselines">Baselines</a>).</li>
+            </ul>
+
+            <p>The quality term is linear, while time and memory get equal multiplicative weight through their geometric mean. \(T\) and \(M\) below 1 mean the system is faster or uses less memory than the baseline. A system that does not beat the best baseline scores 0. Higher is better.</p>
 
             <h2 id="baselines">Baselines</h2>
-            <p>TBA.</p>
+            <p>We provide two baselines:</p>
+            <ul class="uk-list uk-list-bullet">
+                <li>A style-embedding baseline using <a href="https://huggingface.co/Blablablab/multilingual-style-representation"><code>Blablablab/multilingual-style-representation</code></a>.</li>
+                <li>A character n-gram baseline.</li>
+            </ul>
 
             <h2 id="leaderboard">Leaderboard</h2>
             <p>TBD</p>
@@ -72,21 +96,45 @@ description: PAN at CLEF 2027 - Authorship Verification Efficiency
     <div class="uk-section uk-section-default">
         <div class="uk-container uk-margin-medium">
             <h2 id="related-work">Related Work</h2>
-            <p>TBA.</p>
-            <!--
             <ul class="uk-list uk-list-bullet">
+                <li>
+                    Gagan Bhatia, Yamen Ajjour, Lotta Kiefer, Christoph Leiter, Elena Schmidt, and Steffen Eger.
+                    <a href="https://www.alphaxiv.org/abs/2611.llms-authorship-verification-efficiency">The Quality–Efficiency Frontier in Authorship Verification: When Are LLMs Worth the Cost?</a>
+                    alphaXiv, 2026.
+                </li>
+                <li>
+                    Lotta Kiefer, Brisca Balthes, Christoph Leiter, Yamen Ajjour, Elena Schmidt, and Steffen Eger.
+                    <a href="https://arxiv.org/abs/2608.17979">When Writing Style Drifts: Benchmarking Authorship Verification under Distribution Shifts in Genre, Time and the AI-Era</a>.
+                    Accepted at EACL (main). arXiv:2608.17979, 2026.
+                </li>
+                <li>
+                    Lotta Kiefer, Christoph Leiter, Sotaro Takeshita, Elena Schmidt, and Steffen Eger.
+                    <a href="https://aclanthology.org/2026.findings-acl.1991/">GerAV: Towards New Heights in German Authorship Verification using Fine-Tuned LLMs on a New Benchmark</a>.
+                    In Findings of the Association for Computational Linguistics: ACL 2026, 2026.
+                </li>
+                <li>
+                    Marcus Ma, Duong Minh Le, Junmo Kang, Yao Dou, John Cadigan, Dayne Freitag, Alan Ritter, and Wei Xu.
+                    <a href="https://doi.org/10.1609/aaai.v39i23.34659">CROSSNEWS: A Cross-Genre Authorship Verification and Attribution Benchmark</a>.
+                    Proceedings of the AAAI Conference on Artificial Intelligence,
+                    39(23):24777–24785, 2025.
+                </li>
             </ul>
-            -->
 
             <h2 id="task-committee">Task Committee</h2>
-            <p>TBA.</p>
-            <!--
             <div data-uk-grid class="uk-grid uk-grid-match uk-grid-small thumbnail-card-grid">
+                {% include people-cards/ajjour.html %}
+                {% include people-cards/kiefer.html %}
+                {% include people-cards/leiter.html %}
+                {% include people-cards/avatar.html name="Elena Schmidt" url="#" affiliation="" %}
+                {% include people-cards/eger.html %}
             </div>
-            -->
             <div class="uk-container uk-padding-large uk-padding-remove-bottom">
                 {% include organizations/clef-organizations-section.html year=2027 %}
             </div>
         </div>
     </div>
 </main>
+
+<script type="text/javascript" async
+        src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-MML-AM_CHTML">
+</script>
