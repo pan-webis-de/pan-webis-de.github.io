@@ -66,12 +66,12 @@ description: PAN at CLEF 2027 - Authorship Verification Efficiency
 
 
             <h2 id="evaluation">Evaluation</h2>
-            <p>The task evaluates both the quality and the efficiency of LLM-based AV methods using AVUE. AVUE measures a system's F1 advantage over the baseline in relation to the time and memory it needs:</p>
+            <p>The task evaluates both the quality and the efficiency of LLM-based AV methods using AVUE. AVUE measures a system's F1 advantage over the baseline in relation to the inference time and memory it needs:</p>
 
             $$ \text{AVUE} = \frac{F}{\sqrt{M \cdot T}}, \qquad F = \max(0,\; f - f_\text{base}), \qquad T = \frac{t}{t_\text{base}}, \qquad M = \frac{m}{m_\text{base}} $$
 
             <ul class="uk-list uk-list-bullet">
-                <li>\(f\), \(t\), \(m\): macro-F1, latency per text pair and peak GPU memory of the submitted system.</li>
+                <li>\(f\), \(t\), \(m\): macro-F1, inference time per text pair and peak GPU memory during inference of the submitted system.</li>
                 <li>\(f_\text{base}\), \(t_\text{base}\), \(m_\text{base}\): the same for the best of the two provided baselines (see <a href="#baselines">Baselines</a>).</li>
             </ul>
 
@@ -107,7 +107,7 @@ description: PAN at CLEF 2027 - Authorship Verification Efficiency
                 <li>
                     Lotta Kiefer, Brisca Balthes, Christoph Leiter, Yamen Ajjour, Elena Schmidt, and Steffen Eger.
                     <a href="https://arxiv.org/abs/2608.17979">When Writing Style Drifts: Benchmarking Authorship Verification under Distribution Shifts in Genre, Time and the AI-Era</a>.
-                    Accepted at EACL (main). arXiv:2608.17979, 2026.
+                    In Proceedings of the 2027 Conference of the European Chapter of the Association for Computational Linguistics (EACL 2027), to appear.
                 </li>
                 <li>
                     Lotta Kiefer, Christoph Leiter, Sotaro Takeshita, Elena Schmidt, and Steffen Eger.
